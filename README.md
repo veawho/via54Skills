@@ -286,22 +286,22 @@ When you have multiple Python venvs serving overlapping purposes...
 
 ```bash
 # Single skill
-ln -s /Users/david/Desktop/developments/via54Skills/via54merge \
+ln -s /path/to/via54Skills/via54merge \
       ~/.hermes/skills/via54merge
 
 # Or whole repo via external_dirs in ~/.hermes/config.yaml:
 # skills:
 #   external_dirs:
-#     - /Users/david/Desktop/developments/via54Skills
+#     - /path/to/via54Skills
 ```
 
 ### 方法 B: Claude Code
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s /Users/david/Desktop/developments/via54Skills/via54merge \
+ln -s /path/to/via54Skills/via54merge \
       ~/.claude/skills/via54merge
-ln -s /Users/david/Desktop/developments/via54Skills/via54goport \
+ln -s /path/to/via54Skills/via54goport \
       ~/.claude/skills/via54goport
 ```
 
