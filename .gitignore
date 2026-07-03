@@ -61,3 +61,14 @@ bin/
 *.out
 *.exe
 backups/
+
+# Node.js
+node_modules/
+.npm
+npm-debug.log*
+
+# VitePress / Build
+.vitepress/dist/
+.vitepress/cache/
+dist/
+
