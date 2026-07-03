@@ -274,6 +274,7 @@ When you have multiple Python venvs serving overlapping purposes...
 |---|---|---|
 | `via54merge` | 12.2 KB | venv / service / native binary consolidation |
 | `via54goport` | 14.6 KB | Python service → Go rewrite (eval + scaffold) |
+| `via54medit` | 2.1 KB | Go-based multi-source EBM router & systematic review tool |
 
 更多 skill 按需添加,每个 PR 单独 review。
 

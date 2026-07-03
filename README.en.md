@@ -266,6 +266,7 @@ If none of these apply, **stay on plain Markdown** — Docusaurus + VitePress ad
 |---|---|---|
 | `via54merge` | 12.2 KB | venv / service / native binary consolidation |
 | `via54goport` | 14.6 KB | Python service → Go rewrite (eval + scaffold) |
+| `via54medit` | 2.1 KB | Go-based multi-source EBM router & systematic review tool |
 
 New skills ship as separate PRs; each is reviewed against the rules above.
 
