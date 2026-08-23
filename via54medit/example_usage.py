@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-via54medit skill - 测试脚本
+via54medit skill - 测试脚本 (Test script for via54medit skill)
 
-模拟 AI agent 调用 via54Medit 的 4 个 MCP tools.
+[CN] 模拟 AI agent 调用 via54Medit 的 4 个 MCP tools。
+[EN] Simulates the AI agent calling 4 MCP tools of via54Medit.
 
 Usage:
     python example_usage.py
