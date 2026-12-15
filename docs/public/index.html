@@ -1,45 +1,214 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="refresh" content="0; url=/via54Skills/zh/" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>via54Skills</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#0866ff" />
+  <title>via54Skills · via54Lab OS</title>
+  <link rel="icon" type="image/svg+xml" href="/via54Skills/favicon.svg" />
+  <link rel="icon" type="image/png" href="/via54Skills/favicon.png" />
+  <link rel="manifest" href="/via54Skills/manifest.webmanifest" />
   <style>
+    :root {
+      color-scheme: light dark;
+      --v54-bg: #f5f6f8;
+      --v54-card: #ffffff;
+      --v54-glass: rgba(255, 255, 255, 0.78);
+      --v54-glass-border: rgba(0, 0, 0, 0.08);
+      --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --v54-subtle: #eef0f4;
+      --v54-border: rgba(0, 0, 0, 0.08);
+      --v54-text: #111318;
+      --v54-text-secondary: #4b5565;
+      --v54-text-muted: #7a8496;
+      --v54-accent: #0866ff;
+      --v54-accent-hover: #0052d9;
+      --v54-accent-soft: rgba(8, 102, 255, 0.1);
+      --v54-accent-border: rgba(8, 102, 255, 0.24);
+      --v54-shadow: 0 20px 48px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --v54-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+      --v54-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --v54-bg: #111215;
+        --v54-card: #1d1e22;
+        --v54-glass: rgba(28, 29, 34, 0.8);
+        --v54-glass-border: rgba(255, 255, 255, 0.09);
+        --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        --v54-subtle: #25272d;
+        --v54-border: rgba(255, 255, 255, 0.09);
+        --v54-text: #f5f7fa;
+        --v54-text-secondary: #a8b0be;
+        --v54-text-muted: #768092;
+        --v54-accent: #0a84ff;
+        --v54-accent-hover: #409cff;
+        --v54-accent-soft: rgba(10, 132, 255, 0.16);
+        --v54-accent-border: rgba(10, 132, 255, 0.34);
+        --v54-shadow: 0 24px 56px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 32rem;
-      margin: 6rem auto;
-      padding: 0 1.5rem;
-      color: #1f2937;
-      line-height: 1.6;
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: var(--v54-font);
+      color: var(--v54-text);
+      background-color: var(--v54-bg);
+      background-image:
+        radial-gradient(840px 420px at 18% 12%, rgba(8, 102, 255, 0.1), transparent 60%),
+        radial-gradient(720px 360px at 84% 88%, rgba(14, 165, 233, 0.08), transparent 62%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .v54-portal-card {
+      width: min(100%, 460px);
+      padding: 32px 28px;
+      border-radius: 24px;
+      background: var(--v54-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--v54-glass-border);
+      box-shadow: var(--v54-shadow), var(--v54-specular-top);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      gap: 16px;
     }
-    a {
-      color: #2563eb;
+
+    .v54-brand-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(8, 102, 255, 0.18);
+    }
+
+    .v54-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--v54-accent-soft);
+      color: var(--v54-accent);
+      border: 1px solid var(--v54-accent-border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .v54-subtitle {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--v54-text-secondary);
+    }
+
+    .v54-actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .v54-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
       text-decoration: none;
-      font-weight: 500;
+      transition: transform 160ms cubic-bezier(0.22, 1.18, 0.36, 1),
+                  background-color 150ms ease,
+                  border-color 150ms ease;
     }
-    a:hover { text-decoration: underline; }
-    code {
-      background: #f3f4f6;
-      padding: 0.1em 0.3em;
-      border-radius: 3px;
-      font-size: 0.95em;
+
+    .v54-btn:hover { transform: translateY(-1px); }
+
+    .v54-btn-primary {
+      background: var(--v54-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(8, 102, 255, 0.28);
+    }
+
+    .v54-btn-primary:hover { background: var(--v54-accent-hover); }
+
+    .v54-btn-secondary {
+      background: var(--v54-subtle);
+      color: var(--v54-text);
+      border: 1px solid var(--v54-border);
+    }
+
+    .v54-btn-secondary:hover { background: var(--v54-card); }
+
+    .v54-foot {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--v54-text-muted);
+    }
+
+    .v54-foot code {
+      font-family: var(--v54-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--v54-subtle);
+      border: 1px solid var(--v54-border);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .v54-portal-card {
+        background: var(--v54-card);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .v54-btn:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <p>via54Skills</p>
-  <p>Redirecting to <a href="/via54Skills/zh/">中文首页</a> &middot; <a href="/via54Skills/en/">English</a></p>
-  <p><small>If you are not redirected, <a id="manual-redirect" href="/via54Skills/zh/">click here</a>.</small></p>
+  <main class="v54-portal-card">
+    <img class="v54-brand-icon" src="/via54Skills/favicon.svg" alt="via54Skills" width="64" height="64" />
+    <span class="v54-badge">via54Lab · Scalable Automation Lab</span>
+    <h1>via54Skills</h1>
+    <p class="v54-subtitle">
+      Cross-compatible Agent Skills documentation portal for Hermes Agent, Claude Code, OpenClaw, OpenCode, and Codex CLI.
+    </p>
+    <div class="v54-actions">
+      <a class="v54-btn v54-btn-primary" id="manual-redirect" href="/via54Skills/zh/">中文文档</a>
+      <a class="v54-btn v54-btn-secondary" href="/via54Skills/en/">English Docs</a>
+    </div>
+    <p class="v54-foot">
+      Redirecting automatically · <code>via54Lab OS</code>
+    </p>
+  </main>
   <script>
     // Detect browser language and redirect to the matching locale.
     // Falls back to /zh/ for browsers without an Accept-Language header.
     (function () {
-      var path = location.pathname;
       var prefix = '/via54Skills/';
       var target = prefix + 'zh/';
       try {

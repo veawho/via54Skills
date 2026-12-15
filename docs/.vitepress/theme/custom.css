@@ -1,0 +1,773 @@
+/* ============================================================================
+ * via54Skills — VitePress Theme (via54Lab OS v6.0)
+ * Architecture: Apple Developer Documentation × Marvis × macOS Sequoia Liquid Glass
+ * Brand Accent: #0866FF (Light) / #0A84FF (Dark)
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. Design Tokens — Light (Default: Marvis Porcelain × macOS Daylight)
+ * ---------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* via54Lab OS Canonical Tokens */
+  --v54-bg: #f5f6f8;
+  --v54-card: #ffffff;
+  --v54-card-translucent: rgba(255, 255, 255, 0.86);
+  --v54-subtle: #eef0f4;
+  --v54-subtle-alpha: rgba(15, 15, 15, 0.035);
+  --v54-subtle-hover: rgba(15, 15, 15, 0.06);
+
+  --v54-glass: rgba(255, 255, 255, 0.76);
+  --v54-glass-elevated: rgba(255, 255, 255, 0.88);
+  --v54-glass-blur: blur(24px) saturate(180%);
+  --v54-glass-border: rgba(0, 0, 0, 0.07);
+  --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --v54-backdrop-scrim: rgba(17, 19, 24, 0.28);
+
+  --v54-border: rgba(0, 0, 0, 0.07);
+  --v54-border-strong: rgba(0, 0, 0, 0.12);
+
+  --v54-text: #111318;
+  --v54-text-secondary: #4b5565;
+  --v54-text-muted: #7a8496;
+
+  --v54-accent: #0866ff;
+  --v54-accent-hover: #0052d9;
+  --v54-accent-soft: rgba(8, 102, 255, 0.1);
+  --v54-accent-border: rgba(8, 102, 255, 0.24);
+
+  --v54-pill-ink: #111318;
+  --v54-pill-ink-hover: #262a34;
+  --v54-pill-ink-text: #ffffff;
+
+  --v54-green-soft: rgba(52, 199, 89, 0.13);
+  --v54-green-ink: #167934;
+  --v54-amber-soft: rgba(255, 149, 0, 0.14);
+  --v54-amber-ink: #9a5500;
+  --v54-red-soft: rgba(255, 59, 48, 0.12);
+  --v54-red-ink: #b42318;
+  --v54-purple-soft: rgba(175, 82, 222, 0.12);
+  --v54-purple-ink: #7d2ba8;
+
+  --v54-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --v54-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --v54-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --v54-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.09);
+  --v54-shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+
+  --v54-radius-card-lg: 20px;
+  --v54-radius-card: 16px;
+  --v54-radius-control: 12px;
+  --v54-radius-input: 10px;
+  --v54-radius-sm: 8px;
+  --v54-radius-pill: 9999px;
+
+  --v54-ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --v54-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --v54-focus-ring: 0 0 0 3px rgba(8, 102, 255, 0.28);
+
+  /* VitePress Theme Variable Mapping */
+  --vp-c-bg: #f5f6f8;
+  --vp-c-bg-alt: #eef0f4;
+  --vp-c-bg-elv: rgba(255, 255, 255, 0.88);
+  --vp-c-bg-soft: #ffffff;
+
+  --vp-c-border: rgba(0, 0, 0, 0.11);
+  --vp-c-divider: rgba(0, 0, 0, 0.07);
+  --vp-c-gutter: rgba(0, 0, 0, 0.07);
+
+  --vp-c-text-1: #111318;
+  --vp-c-text-2: #4b5565;
+  --vp-c-text-3: #7a8496;
+
+  --vp-c-default-1: rgba(0, 0, 0, 0.14);
+  --vp-c-default-2: rgba(0, 0, 0, 0.09);
+  --vp-c-default-3: rgba(15, 15, 15, 0.055);
+  --vp-c-default-soft: rgba(15, 15, 15, 0.045);
+
+  --vp-c-brand-1: #0866ff;
+  --vp-c-brand-2: #0052d9;
+  --vp-c-brand-3: #0866ff;
+  --vp-c-brand-soft: rgba(8, 102, 255, 0.1);
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+
+  --vp-c-note-1: var(--vp-c-brand-1);
+  --vp-c-note-2: var(--vp-c-brand-2);
+  --vp-c-note-3: var(--vp-c-brand-3);
+  --vp-c-note-soft: var(--vp-c-brand-soft);
+
+  --vp-c-success-1: var(--v54-green-ink);
+  --vp-c-success-2: #248a3d;
+  --vp-c-success-3: #34c759;
+  --vp-c-success-soft: var(--v54-green-soft);
+
+  --vp-c-important-1: var(--v54-purple-ink);
+  --vp-c-important-2: #8944ab;
+  --vp-c-important-3: #af52de;
+  --vp-c-important-soft: var(--v54-purple-soft);
+
+  --vp-c-warning-1: var(--v54-amber-ink);
+  --vp-c-warning-2: #c96e00;
+  --vp-c-warning-3: #ff9500;
+  --vp-c-warning-soft: var(--v54-amber-soft);
+
+  --vp-c-danger-1: var(--v54-red-ink);
+  --vp-c-danger-2: #d92d20;
+  --vp-c-danger-3: #ff3b30;
+  --vp-c-danger-soft: var(--v54-red-soft);
+
+  --vp-c-caution-1: var(--vp-c-danger-1);
+  --vp-c-caution-2: var(--vp-c-danger-2);
+  --vp-c-caution-3: var(--vp-c-danger-3);
+  --vp-c-caution-soft: var(--vp-c-danger-soft);
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  --vp-font-family-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  --vp-shadow-1: var(--v54-shadow-xs);
+  --vp-shadow-2: var(--v54-shadow-sm);
+  --vp-shadow-3: var(--v54-shadow-md);
+  --vp-shadow-4: var(--v54-shadow-lg);
+  --vp-shadow-5: 0 24px 56px rgba(0, 0, 0, 0.14);
+
+  --vp-nav-height: 60px;
+  --vp-nav-logo-height: 24px;
+  --vp-nav-bg-color: var(--v54-glass);
+  --vp-nav-screen-bg-color: var(--v54-glass-elevated);
+  --vp-local-nav-bg-color: var(--v54-glass);
+  --vp-sidebar-bg-color: rgba(255, 255, 255, 0.72);
+  --vp-backdrop-bg-color: var(--v54-backdrop-scrim);
+
+  --vp-code-color: #0052d9;
+  --vp-code-bg: rgba(8, 102, 255, 0.08);
+  --vp-code-block-bg: #ffffff;
+  --vp-code-block-divider-color: var(--v54-border);
+  --vp-code-copy-code-bg: #eef0f4;
+  --vp-code-copy-code-hover-bg: #ffffff;
+  --vp-code-copy-code-border-color: var(--v54-border);
+  --vp-code-copy-code-hover-border-color: var(--v54-border-strong);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--v54-accent);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: var(--v54-accent-hover);
+  --vp-button-brand-active-bg: var(--v54-accent-hover);
+
+  --vp-button-alt-border: var(--v54-border);
+  --vp-button-alt-text: var(--v54-text);
+  --vp-button-alt-bg: var(--v54-card);
+  --vp-button-alt-hover-border: var(--v54-border-strong);
+  --vp-button-alt-hover-text: var(--v54-text);
+  --vp-button-alt-hover-bg: var(--v54-subtle);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #111318 0%, #0866ff 65%, #0ea5e9 100%);
+
+  --vp-local-search-bg: #ffffff;
+  --vp-local-search-result-bg: #f5f6f8;
+  --vp-local-search-result-border: var(--v54-border);
+  --vp-local-search-result-selected-bg: #ffffff;
+  --vp-local-search-result-selected-border: var(--v54-accent);
+  --vp-local-search-highlight-bg: var(--v54-accent);
+  --vp-local-search-highlight-text: #ffffff;
+}
+
+:root:where(:lang(zh)) {
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Inter", "Segoe UI", sans-serif;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Design Tokens — Dark (Marvis #1C1C1E/#282828 × macOS Dark Liquid Glass)
+ * ---------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --v54-bg: #111215;
+  --v54-card: #1d1e22;
+  --v54-card-translucent: rgba(38, 39, 44, 0.82);
+  --v54-subtle: #25272d;
+  --v54-subtle-alpha: rgba(255, 255, 255, 0.05);
+  --v54-subtle-hover: rgba(255, 255, 255, 0.085);
+
+  --v54-glass: rgba(28, 29, 34, 0.76);
+  --v54-glass-elevated: rgba(36, 37, 43, 0.86);
+  --v54-glass-border: rgba(255, 255, 255, 0.09);
+  --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --v54-backdrop-scrim: rgba(0, 0, 0, 0.58);
+
+  --v54-border: rgba(255, 255, 255, 0.08);
+  --v54-border-strong: rgba(255, 255, 255, 0.14);
+
+  --v54-text: #f5f7fa;
+  --v54-text-secondary: #a8b0be;
+  --v54-text-muted: #768092;
+
+  --v54-accent: #0a84ff;
+  --v54-accent-hover: #409cff;
+  --v54-accent-soft: rgba(10, 132, 255, 0.16);
+  --v54-accent-border: rgba(10, 132, 255, 0.34);
+
+  --v54-pill-ink: #f5f7fa;
+  --v54-pill-ink-hover: #ffffff;
+  --v54-pill-ink-text: #111215;
+
+  --v54-green-soft: rgba(48, 209, 88, 0.16);
+  --v54-green-ink: #6ce48a;
+  --v54-amber-soft: rgba(255, 159, 10, 0.17);
+  --v54-amber-ink: #ffc057;
+  --v54-red-soft: rgba(255, 69, 58, 0.16);
+  --v54-red-ink: #ff827a;
+  --v54-purple-soft: rgba(191, 90, 242, 0.16);
+  --v54-purple-ink: #da98fb;
+
+  --v54-shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.24);
+  --v54-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --v54-shadow-md: 0 12px 34px rgba(0, 0, 0, 0.44);
+  --v54-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58);
+  --v54-shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  --v54-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
+
+  /* VitePress Dark Mapping */
+  --vp-c-bg: #111215;
+  --vp-c-bg-alt: #18191e;
+  --vp-c-bg-elv: rgba(36, 37, 43, 0.88);
+  --vp-c-bg-soft: #1d1e22;
+
+  --vp-c-border: rgba(255, 255, 255, 0.14);
+  --vp-c-divider: rgba(255, 255, 255, 0.08);
+  --vp-c-gutter: rgba(255, 255, 255, 0.08);
+
+  --vp-c-text-1: #f5f7fa;
+  --vp-c-text-2: #a8b0be;
+  --vp-c-text-3: #768092;
+
+  --vp-c-default-1: rgba(255, 255, 255, 0.16);
+  --vp-c-default-2: rgba(255, 255, 255, 0.1);
+  --vp-c-default-3: rgba(255, 255, 255, 0.07);
+  --vp-c-default-soft: rgba(255, 255, 255, 0.055);
+
+  --vp-c-brand-1: #0a84ff;
+  --vp-c-brand-2: #409cff;
+  --vp-c-brand-3: #0a84ff;
+  --vp-c-brand-soft: rgba(10, 132, 255, 0.16);
+
+  --vp-c-success-1: var(--v54-green-ink);
+  --vp-c-success-2: #30d158;
+  --vp-c-success-3: #248a3d;
+
+  --vp-c-important-1: var(--v54-purple-ink);
+  --vp-c-important-2: #bf5af2;
+  --vp-c-important-3: #9f44d3;
+
+  --vp-c-warning-1: var(--v54-amber-ink);
+  --vp-c-warning-2: #ff9f0a;
+  --vp-c-warning-3: #cc7d00;
+
+  --vp-c-danger-1: var(--v54-red-ink);
+  --vp-c-danger-2: #ff453a;
+  --vp-c-danger-3: #d93026;
+
+  --vp-nav-bg-color: var(--v54-glass);
+  --vp-nav-screen-bg-color: var(--v54-glass-elevated);
+  --vp-local-nav-bg-color: var(--v54-glass);
+  --vp-sidebar-bg-color: rgba(24, 25, 30, 0.76);
+
+  --vp-code-color: #66b2ff;
+  --vp-code-bg: rgba(10, 132, 255, 0.15);
+  --vp-code-block-bg: #15161a;
+  --vp-code-copy-code-bg: #25272d;
+  --vp-code-copy-code-hover-bg: #2f323a;
+
+  --vp-home-hero-name-background: linear-gradient(135deg, #f5f7fa 0%, #409cff 60%, #38bdf8 100%);
+
+  --vp-local-search-bg: #1d1e22;
+  --vp-local-search-result-bg: #16171b;
+  --vp-local-search-result-selected-bg: #25272d;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Base Typography, Canvas & Accessibility
+ * ---------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--vp-font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  transition: background-color 240ms var(--v54-ease-apple),
+              color 240ms var(--v54-ease-apple);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--v54-focus-ring);
+}
+
+/* Subtle ambient Liquid Glass canvas wash behind content */
+.Layout {
+  background-image:
+    radial-gradient(920px 420px at 14% -6%, rgba(8, 102, 255, 0.055), transparent 60%),
+    radial-gradient(760px 380px at 88% 2%, rgba(14, 165, 233, 0.045), transparent 62%);
+  background-attachment: fixed;
+}
+
+.dark .Layout {
+  background-image:
+    radial-gradient(920px 420px at 14% -6%, rgba(10, 132, 255, 0.11), transparent 62%),
+    radial-gradient(760px 380px at 88% 2%, rgba(56, 189, 248, 0.07), transparent 64%);
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Frosted Liquid Glass VPNav & Spotlight Search Button
+ * ---------------------------------------------------------------------------- */
+.VPNav {
+  transition: background-color 240ms var(--v54-ease-apple);
+}
+
+.VPNavBar:not(.home.top) .content-body,
+.VPNavBar:not(.has-sidebar):not(.home.top),
+.VPNavBar:not(.home),
+.VPLocalNav {
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+}
+
+.VPNavBar.has-sidebar .title {
+  background-color: transparent;
+}
+
+.VPNavBar:not(.home.top) .divider-line,
+.VPNavBar:not(.home) .divider-line {
+  background-color: var(--v54-glass-border);
+}
+
+.VPNavBarTitle .title {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  gap: 10px;
+}
+
+.v54-vp-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Nav Links as Refined Pills */
+.VPNavBarMenuLink {
+  height: 32px !important;
+  margin-inline: 2px;
+  padding: 0 12px !important;
+  border-radius: var(--v54-radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  transition: background-color 150ms var(--v54-ease-apple),
+              color 150ms var(--v54-ease-apple);
+}
+
+.VPNavBarMenuLink:hover {
+  background-color: var(--v54-subtle-alpha);
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarMenuLink.active {
+  background-color: var(--v54-accent-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* Spotlight-style Search Button */
+.VPNavBarSearch .DocSearch-Button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-subtle);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-xs);
+  transition: border-color 150ms var(--v54-ease-apple),
+              background-color 150ms var(--v54-ease-apple),
+              box-shadow 150ms var(--v54-ease-apple);
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  background: var(--v54-card);
+  border-color: var(--v54-border-strong);
+  box-shadow: var(--v54-shadow-sm);
+}
+
+.VPNavBarSearch .DocSearch-Button-Keys {
+  border-radius: 6px;
+}
+
+/* Frosted Flyout Menus (Translations / Extra) */
+.VPFlyout .VPMenu {
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-md), var(--v54-specular-top);
+  padding: 8px;
+}
+
+.VPMenuLink .link {
+  border-radius: var(--v54-radius-sm);
+  transition: background-color 150ms var(--v54-ease-apple),
+              color 150ms var(--v54-ease-apple);
+}
+
+.VPNavScreen {
+  background: var(--v54-glass-elevated) !important;
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Apple Developer Docs × Marvis Sidebar
+ * ---------------------------------------------------------------------------- */
+.VPSidebar {
+  border-right: 1px solid var(--v54-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@media (min-width: 960px) {
+  .VPSidebar .curtain {
+    background-color: var(--vp-nav-bg-color);
+    backdrop-filter: var(--v54-glass-blur);
+    -webkit-backdrop-filter: var(--v54-glass-blur);
+    border-bottom: 1px solid var(--v54-glass-border);
+  }
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+.VPSidebarItem.level-1 .link,
+.VPSidebarItem.level-2 .link {
+  padding: 6px 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: background-color 150ms var(--v54-ease-apple),
+              color 150ms var(--v54-ease-apple),
+              border-color 150ms var(--v54-ease-apple);
+}
+
+.VPSidebarItem.level-1 .link:hover,
+.VPSidebarItem.level-2 .link:hover {
+  background-color: var(--v54-subtle-alpha);
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background-color: var(--v54-accent-soft);
+  border-color: var(--v54-accent-border);
+  box-shadow: var(--v54-shadow-xs);
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Document Surface, Typography, Callout Cards, Tables & Code Blocks
+ * ---------------------------------------------------------------------------- */
+.vp-doc h1 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+}
+
+.vp-doc h2 {
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 24px;
+}
+
+.vp-doc h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Refined Apple Callout Card for Blockquotes (e.g. 中文摘要 / 中文注释 / Language Banner) */
+.vp-doc blockquote {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-top: 1px solid var(--v54-border);
+  border-right: 1px solid var(--v54-border);
+  border-bottom: 1px solid var(--v54-border);
+  border-radius: 14px;
+  background: var(--v54-card-translucent);
+  box-shadow: var(--v54-shadow-xs), var(--v54-specular-top);
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote > p {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Refined Rounded Tables */
+.vp-doc table {
+  border-radius: var(--v54-radius-card);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-card);
+  box-shadow: var(--v54-shadow-xs);
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.vp-doc tr {
+  background-color: transparent;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--v54-subtle-alpha);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  border-right: 1px solid var(--vp-c-divider);
+  padding: 10px 16px;
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  border-right: none;
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vp-doc th {
+  background-color: var(--v54-subtle);
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline Code & Fenced Code Cards */
+.vp-doc :not(pre) > code {
+  border-radius: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--v54-accent-border);
+  font-weight: 500;
+}
+
+.vp-doc div[class*="language-"],
+.vp-block {
+  border-radius: var(--v54-radius-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm), var(--v54-specular-top);
+}
+
+.vp-doc div[class*="language-"] button.copy {
+  border-radius: var(--v54-radius-sm);
+}
+
+.vp-code-group .tabs {
+  border-radius: var(--v54-radius-card) var(--v54-radius-card) 0 0;
+  border: 1px solid var(--v54-border);
+  border-bottom: none;
+}
+
+/* Custom Blocks */
+.vp-doc .custom-block {
+  border-radius: var(--v54-radius-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-xs);
+}
+
+/* Outline (Right Aside TOC) */
+.VPDocAsideOutline .outline-marker {
+  width: 2.5px;
+  border-radius: var(--v54-radius-pill);
+  background-color: var(--vp-c-brand-1);
+}
+
+.VPDocAsideOutline .outline-link {
+  border-radius: 6px;
+  transition: color 150ms var(--v54-ease-apple);
+}
+
+/* Previous / Next Pager Cards */
+.VPDocFooter .pager-link {
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-card-translucent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-xs), var(--v54-specular-top);
+  transition: transform 240ms var(--v54-ease-spring),
+              border-color 150ms var(--v54-ease-apple),
+              box-shadow 240ms var(--v54-ease-apple);
+}
+
+.VPDocFooter .pager-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--v54-shadow-md);
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Home Hero, Feature Cards, Pills & Spotlight Modal
+ * ---------------------------------------------------------------------------- */
+.VPHero .name {
+  letter-spacing: -0.03em;
+}
+
+.VPButton.medium,
+.VPButton.big {
+  border-radius: var(--v54-radius-pill);
+  font-weight: 600;
+  transition: transform 180ms var(--v54-ease-spring),
+              background-color 150ms var(--v54-ease-apple),
+              box-shadow 150ms var(--v54-ease-apple);
+}
+
+.VPButton.medium.brand,
+.VPButton.big.brand {
+  box-shadow: 0 4px 14px rgba(8, 102, 255, 0.24);
+}
+
+.VPButton.medium:hover,
+.VPButton.big:hover {
+  transform: translateY(-1px);
+}
+
+.VPFeature {
+  border-radius: var(--v54-radius-card-lg) !important;
+  background: var(--v54-card-translucent) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--v54-border) !important;
+  box-shadow: var(--v54-shadow-sm), var(--v54-specular-top);
+  transition: transform 240ms var(--v54-ease-spring),
+              box-shadow 240ms var(--v54-ease-apple),
+              border-color 150ms var(--v54-ease-apple) !important;
+}
+
+.VPFeature:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--v54-shadow-md);
+  border-color: var(--v54-border-strong) !important;
+}
+
+/* Spotlight Search Dialog */
+.VPLocalSearchBox .backdrop {
+  background: var(--v54-backdrop-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.VPLocalSearchBox .shell {
+  border-radius: var(--v54-radius-card-lg);
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+}
+
+.VPLocalSearchBox .search-input,
+.VPLocalSearchBox .result {
+  border-radius: var(--v54-radius-control);
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. Reduced Transparency, Reduced Motion & Touch Target Accessibility
+ * ---------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --v54-glass: #ffffff;
+    --v54-glass-elevated: #ffffff;
+    --v54-card-translucent: #ffffff;
+    --v54-glass-blur: none;
+    --vp-sidebar-bg-color: #ffffff;
+  }
+
+  .dark {
+    --v54-glass: #1d1e22;
+    --v54-glass-elevated: #25272d;
+    --v54-card-translucent: #1d1e22;
+    --v54-glass-blur: none;
+    --vp-sidebar-bg-color: #18191e;
+  }
+
+  .VPNavBar:not(.home.top) .content-body,
+  .VPNavBar:not(.has-sidebar):not(.home.top),
+  .VPNavBar:not(.home),
+  .VPLocalNav,
+  .VPSidebar,
+  .VPSidebar .curtain,
+  .VPFlyout .VPMenu,
+  .VPNavScreen,
+  .VPDocFooter .pager-link,
+  .VPFeature,
+  .VPLocalSearchBox .backdrop,
+  .VPLocalSearchBox .shell {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .VPDocFooter .pager-link:hover,
+  .VPFeature:hover,
+  .VPButton:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .VPSidebarItem.level-1 .link,
+  .VPSidebarItem.level-2 .link {
+    min-height: 44px;
+  }
+}

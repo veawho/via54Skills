@@ -210,9 +210,11 @@ export default defineConfig({
     }],
     ['meta', { name: 'twitter:creator', content: '@veawho' }],
 
-    // Web App Manifest (PWA installability)
+    // Favicon & Web App Manifest (PWA installability)
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/via54Skills/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/via54Skills/favicon.png' }],
     ['link', { rel: 'manifest', href: '/via54Skills/manifest.webmanifest' }],
-    ['meta', { name: 'theme-color', content: '#3b82f6' }],
+    ['meta', { name: 'theme-color', content: '#0866ff' }],
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
     ['meta', { name: 'apple-mobile-web-app-title', content: 'via54Skills' }],
