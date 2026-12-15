@@ -70,5 +70,7 @@ npm-debug.log*
 # VitePress / Build
 .vitepress/dist/
 .vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
 dist/
 
