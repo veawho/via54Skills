@@ -232,6 +232,8 @@ export default defineConfig({
       label: '中文',
       lang: 'zh-CN',
       themeConfig: {
+        logo: '/favicon.svg',
+        siteTitle: 'via54Skills',
         nav: [
           { text: '首页', link: '/zh/' },
           { text: 'Skills', link: '/zh/skills/via54merge' },
@@ -251,6 +253,8 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       themeConfig: {
+        logo: '/favicon.svg',
+        siteTitle: 'via54Skills',
         nav: [
           { text: 'Home', link: '/en/' },
           { text: 'Skills', link: '/en/skills/via54merge' },
