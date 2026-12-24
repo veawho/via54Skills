@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'skills/**'
+      - 'scripts/validate_skills.py'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/docs.yml'
@@ -48,8 +50,14 @@ jobs:
       - name: Install dependencies (npm ci, exact lock)
         run: npm ci
 
+      - name: Validate skills, trigger contract & OpSec hygiene
+        run: python3 scripts/validate_skills.py
+
       - name: Build VitePress site
         run: npm run docs:build
+
+      - name: Scan built VitePress dist for OpSec leaks
+        run: python3 scripts/validate_skills.py --scan-dist
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

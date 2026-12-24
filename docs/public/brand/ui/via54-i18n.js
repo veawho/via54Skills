@@ -150,7 +150,7 @@
         "portal.pillar.bi.title": "BI & BIS · Behavior Identity",
         "portal.pillar.bi.desc": "<code>via54&lt;PascalCase&gt;</code> repository contract, bilingual README, zero-telemetry defaults, diff-redaction gatekeeping and end-to-end empirical validation.",
         "portal.pillar.si.title": "SI & SIS · Spatial Identity",
-        "portal.pillar.si.desc": "Workstation × NAS (<code>10.0.0.197</code>) unified <code>via54Lab</code> naming, <code>via54.net</code> boundary isolation and 5000K lab lighting specs.",
+        "portal.pillar.si.desc": "Workstation × NAS (<code>LAN Hub</code>) unified <code>via54Lab</code> naming, <code>via54.net</code> boundary isolation and 5000K lab lighting specs.",
         "portal.pillar.ai.title": "AI & AIS · Audio & Agent Identity",
         "portal.pillar.ai.desc": "&lt;280ms crystal four-note set (C6→G6 / E6 / A4 / F4→D4); every MCP/Bot declares <code>via54Lab</code> and switches between the C1/C2 avatars.",
         "portal.pillar.ei.title": "EI & EIS · Environment Experience Identity",

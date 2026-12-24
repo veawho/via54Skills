@@ -1,30 +1,56 @@
 ---
 name: via54-askpass
-description: Mandatory sole credential/secret/password/API-key/TOTP/sudo/confirmation prompt tool across all via54Lab agents and terminals. Never ask for secrets in chat or spawn any other dialog.
+description: Use when an AI agent or terminal script needs a password, API key, token, TOTP code, sudo passphrase, or high-risk confirmation via the native via54askpass dialog without echoing secrets.
+license: MIT
+metadata:
+  author: veawho
+  version: 1.3.0
+  tags: security askpass credentials totp vault secret-prompt
 ---
 
-<!-- via54-askpass-rule:start -->
-## 强制凭据输入规范：`via54askpass`（唯一合法通道）
+# via54-askpass — Sole Cross-Platform Credential & Confirmation Prompt
 
-任何时候需要密码、API Key、Token、私钥口令、TOTP 动态码、`sudo` 密码或高危操作确认，**必须且只能**调用 `via54askpass`：
+> **中文摘要**: via54-askpass — 跨平台唯一凭据与确认弹窗。Use when an AI agent or terminal script needs a password, API key, token, TOTP code, sudo passphrase, or high-risk confirmation via the native via54askpass dialog without echoing secrets.
 
-- **Windows**：`D:\agent\ai\projects\via54OS\bin\via54askpass.exe`（已在 PATH 中，直接调用 `via54askpass.exe`；Git Bash 可直接调用 `via54askpass`）
-- **Linux / macOS**：`~/.local/bin/via54askpass`（已在 PATH 中，且 `SSH_ASKPASS` / `GIT_ASKPASS` / `SUDO_ASKPASS` 均已指向它）
+## When to Use
 
-### 严禁行为
-1. **严禁**让用户在聊天窗口中直接输入任何密码、API Key、Token、私钥口令或验证码。
-2. **严禁**自建或调用任何其他弹窗/交互提示（禁止 WinForms、Tkinter、InputBox、HTML 弹窗、`v54-ui`、`v54-prompt`、`v54-ask`、`Read-Host -AsSecureString`、`getpass`、`zenity`、`osascript`、Microsoft Git Credential Manager 弹窗等）。
-3. **严禁**回显、打印、总结、写入日志、写入磁盘或提交 `via54askpass` 返回的值；仅能通过内存变量、stdin 或临时进程环境变量传给目标程序。
+- Any time a CLI, script, or AI agent needs a password, API key, token, SSH passphrase, TOTP code, `sudo` password, or explicit high-risk confirmation.
+- Replacing legacy WinForms, Tkinter, `Read-Host -AsSecureString`, `getpass`, `zenity`, `osascript`, or GCM modal prompts.
+- Storing secrets directly into encrypted vault storage via `via54askpass vault`.
 
-### 标准调用方式
+## When NOT to Use
+
+- Do NOT ask users to paste secrets directly into chat.
+- Do NOT use for general Windows Scheduled Task window-hiding (use `via54-os-binary-ops`).
+- Do NOT use for GitHub security alert scanning (use `via54-git-sovereignty`).
+
+## Standard Invocations
+
 ```bash
-via54askpass secret --title "<服务名>" --prompt "<输入说明>" --note "<用途>" --lang zh
-via54askpass totp --title "<服务名>" --lang zh
-via54askpass confirm --title "<操作>" --prompt "<确认内容>" --command "<完整命令>" --lang zh
-via54askpass pass                         # 复用已解封主密码会话，无会话时弹窗
-via54askpass vault --vault-key <键名>     # 弹窗取密并直接加密入库 v54-vault
+via54askpass secret --title "<service>" --prompt "<description>" --note "<purpose>" --lang zh
+via54askpass totp --title "<service>" --lang zh
+via54askpass confirm --title "<action>" --prompt "<summary>" --command "<cmd>" --lang zh
+via54askpass pass                         # Reuse unlocked master session if active
+via54askpass vault --vault-key <key-name> # Prompt and store encrypted into vault
 ```
 
-- **stdout** 仅输出单行原始 UTF-8 值（加 `-n` / `--no-newline` 可去除换行），所有提示与错误走 **stderr**。
-- **退出码**：`0` 成功 · `1` 用户取消 · `2` 参数错误 · `3` 无桌面/不可用 · `4` 超时 · `5` 校验失败。
-<!-- via54-askpass-rule:end -->
+> **中文注释**: `stdout` 仅输出单行原始 UTF-8 值（`--no-newline` 去换行）；提示与错误全走 `stderr`。严禁回显、记录、总结或落盘返回值。
+
+## Exit Codes
+
+| Code | Meaning |
+|---:|---|
+| `0` | Success (value written to `stdout`) |
+| `1` | User cancelled |
+| `2` | Invalid arguments |
+| `3` | No desktop session available |
+| `4` | Timed out |
+| `5` | Validation failed |
+
+## Hard Security Rules
+
+1. Pass secret values only via in-memory variables, stdin pipes, or scoped child-process env vars.
+2. Disable GUI prompts in Git (`credential.guiPrompt=false`, `credential.modalPrompt=false`, `core.askPass=<install-dir>/via54askpass.exe`).
+3. Verify zero competing popup wrappers remain on PATH.
+
+See `references/cli-reference.md` for full flags and protocol classification details.

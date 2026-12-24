@@ -1,0 +1,440 @@
+{
+  "schema_version": "2.0.0",
+  "owner": "veawho",
+  "canonical_root": "skills/",
+  "naming_regex": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "max_skill_lines": 250,
+  "mutex_arbitration": [
+    {
+      "pair": [
+        "via54-askpass",
+        "via54-os-binary-ops"
+      ],
+      "rule": "Interactive secrets/TOTP/confirm dialogs -> via54-askpass; non-interactive window hiding/Gatekeeper/daemons -> via54-os-binary-ops."
+    },
+    {
+      "pair": [
+        "via54-medit",
+        "via54-sciforge",
+        "via54-evidence-slide-audit"
+      ],
+      "rule": "Single clinical EBM/PICO/GRADE lookup -> via54-medit; slide/PDF bbox verification & PPTEval -> via54-evidence-slide-audit; end-to-end simulation/evolution/orchestration -> via54-sciforge."
+    },
+    {
+      "pair": [
+        "via54-sovereign-mesh",
+        "via54-git-sovereignty",
+        "via54-nas-dsm-ops"
+      ],
+      "rule": "Cross-node agent routing/load-balancing -> via54-sovereign-mesh; Gitea/GitHub remotes/security audits/branch protection -> via54-git-sovereignty; Synology DSM Docker/cron/portal hosting -> via54-nas-dsm-ops."
+    },
+    {
+      "pair": [
+        "via54-prompt-generation",
+        "via54-brand-pipeline"
+      ],
+      "rule": "AI image/video generation prompts -> via54-prompt-generation; SVG logo/icon packaging & UI brand hierarchy -> via54-brand-pipeline."
+    },
+    {
+      "pair": [
+        "via54-feishu",
+        "via54-hermes-pitfalls"
+      ],
+      "rule": "Feishu/Lark bot & group archive -> via54-feishu; Hermes Agent gateway/state.db/memory bugs -> via54-hermes-pitfalls."
+    }
+  ],
+  "skills": [
+    {
+      "slug": "via54-askpass",
+      "owner": "veawho",
+      "version": "1.3.0",
+      "path": "skills/via54-askpass/SKILL.md",
+      "triggers_zh": [
+        "凭据弹窗",
+        "输入密码",
+        "安全输入APIKey",
+        "动态验证码TOTP"
+      ],
+      "triggers_en": [
+        "askpass prompt",
+        "credential dialog",
+        "totp prompt",
+        "vault secret"
+      ],
+      "positive_cases": [
+        "Need a sudo password via via54askpass",
+        "Prompt user for API key without chat leakage",
+        "Request TOTP code for SSH login"
+      ],
+      "negative_cases": [
+        "Consolidate Python venvs",
+        "Search PubMed papers for clinical guideline",
+        "Design multi-node Tailscale router"
+      ]
+    },
+    {
+      "slug": "via54-medit",
+      "owner": "veawho",
+      "version": "2.0.0",
+      "path": "skills/via54-medit/SKILL.md",
+      "triggers_zh": [
+        "循证医学检索",
+        "PICO提取",
+        "GRADE证据评级",
+        "临床文献综述"
+      ],
+      "triggers_en": [
+        "ebm literature search",
+        "pico extraction",
+        "grade appraisal",
+        "clinical evidence review"
+      ],
+      "positive_cases": [
+        "Run PICO extraction for a heart failure clinical question",
+        "Search PubMed and OpenAlex with GRADE scoring",
+        "Build a multi-source EBM evidence pack"
+      ],
+      "negative_cases": [
+        "Verify PPT slide citation bboxes against PDF pages",
+        "Run MAP-Elites code evolution in AST sandbox",
+        "Generate Midjourney visual prompt"
+      ]
+    },
+    {
+      "slug": "via54-evidence-slide-audit",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-evidence-slide-audit/SKILL.md",
+      "triggers_zh": [
+        "PPT引文应证",
+        "PDF高亮核查",
+        "学术幻灯片质检",
+        "PPTEval评分"
+      ],
+      "triggers_en": [
+        "pptx citation audit",
+        "pdf bbox highlight",
+        "slide layout audit",
+        "ppteval scoring"
+      ],
+      "positive_cases": [
+        "Verify slide claim numbers against source PDF bbox evidence",
+        "Run PPTEval Content/Design/Coherence audit on a deck",
+        "Highlight matched evidence spans in a PDF cleanly"
+      ],
+      "negative_cases": [
+        "Query PubMed for new clinical trials",
+        "Run Bayesian social media adstock forecasting",
+        "Configure Synology DSM reverse proxy"
+      ]
+    },
+    {
+      "slug": "via54-sciforge",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-sciforge/SKILL.md",
+      "triggers_zh": [
+        "自主科研编排",
+        "沙箱科学模拟",
+        "MAP-Elites进化",
+        "统计检验出图"
+      ],
+      "triggers_en": [
+        "autonomous research pipeline",
+        "sandbox scientific simulation",
+        "map-elites evolution",
+        "statistical testing"
+      ],
+      "positive_cases": [
+        "Run an AST-sandboxed experiment branch with FDR correction",
+        "Evolve algorithm candidates using MAP-Elites islands",
+        "Draft a reproducible research report from simulation outputs"
+      ],
+      "negative_cases": [
+        "Single clinical PubMed/GRADE lookup",
+        "Generate Midjourney or Seedance image prompts",
+        "Archive Feishu group chat logs"
+      ]
+    },
+    {
+      "slug": "via54-socialroi",
+      "owner": "veawho",
+      "version": "4.0.0",
+      "path": "skills/via54-socialroi/SKILL.md",
+      "triggers_zh": [
+        "社媒ROI精算",
+        "GEO声量份额",
+        "电商回搜溢出",
+        "投放预算测算"
+      ],
+      "triggers_en": [
+        "social media roi",
+        "geo share of model",
+        "search spillover",
+        "adstock decay"
+      ],
+      "positive_cases": [
+        "Forecast 30-day search lift and e-commerce spillover for Xiaohongshu",
+        "Estimate P10/P50/P90 AI citation share across generative engines",
+        "Compute cross-border DTC pocket profit and LTV/CAC payback"
+      ],
+      "negative_cases": [
+        "Build a VitePress documentation site",
+        "Audit GitHub Dependabot security alerts",
+        "Consolidate local Python daemons"
+      ]
+    },
+    {
+      "slug": "via54-prompt-generation",
+      "owner": "veawho",
+      "version": "3.1.0",
+      "path": "skills/via54-prompt-generation/SKILL.md",
+      "triggers_zh": [
+        "AI绘图提示词",
+        "AI视频分镜Prompt",
+        "17平台提示词",
+        "参考图反推英文"
+      ],
+      "triggers_en": [
+        "image prompt generation",
+        "video prompt engineering",
+        "via54design prompt",
+        "vision to prompt"
+      ],
+      "positive_cases": [
+        "Draft 3 composition options and an English Midjourney prompt",
+        "Convert a reference image + Chinese brief into a Flux prompt",
+        "Generate a 10-second three-act narrative video prompt for Kling/Veo"
+      ],
+      "negative_cases": [
+        "Run AST-sandboxed scientific simulations",
+        "Audit PPTX citation bboxes against PDFs",
+        "Deploy Synology DSM reverse proxy"
+      ]
+    },
+    {
+      "slug": "via54-feishu",
+      "owner": "veawho",
+      "version": "2.0.0",
+      "path": "skills/via54-feishu/SKILL.md",
+      "triggers_zh": [
+        "飞书机器人接入",
+        "Lark长连接",
+        "飞书群聊归档",
+        "飞书消息去重排障"
+      ],
+      "triggers_en": [
+        "feishu bot integration",
+        "lark websocket",
+        "larkgroups archive",
+        "feishu permission scopes"
+      ],
+      "positive_cases": [
+        "Connect an agent bridge to a Feishu WebSocket bot",
+        "Debug duplicate message delivery in a Feishu Go bot",
+        "Archive daily Feishu group chats to Markdown via via54Larkgroups"
+      ],
+      "negative_cases": [
+        "Request sudo or API key via native dialog",
+        "Audit GitHub Dependabot PRs",
+        "Configure Synology DSM Docker containers"
+      ]
+    },
+    {
+      "slug": "via54-hermes-pitfalls",
+      "owner": "veawho",
+      "version": "2.0.0",
+      "path": "skills/via54-hermes-pitfalls/SKILL.md",
+      "triggers_zh": [
+        "Hermes静默故障",
+        "Hermes网关状态异常",
+        "Hermes记忆库排障",
+        "state.db锁定"
+      ],
+      "triggers_en": [
+        "hermes silent failure",
+        "hermes gateway stale",
+        "hermes state.db",
+        "hermes troubleshooting"
+      ],
+      "positive_cases": [
+        "Diagnose why Hermes gateway says running while Telegram is silent",
+        "Fix stale .env or state.db lock in Hermes Agent",
+        "Verify Hermes skill external_dirs loading"
+      ],
+      "negative_cases": [
+        "Integrate a standalone Feishu Go bot",
+        "Consolidate unrelated Python venvs",
+        "Generate AI image prompts"
+      ]
+    },
+    {
+      "slug": "via54-runtime-consolidation",
+      "owner": "veawho",
+      "version": "2.0.0",
+      "path": "skills/via54-runtime-consolidation/SKILL.md",
+      "triggers_zh": [
+        "Python转Go评估",
+        "合并重复venv",
+        "精简后台守护进程",
+        "二进制收敛"
+      ],
+      "triggers_en": [
+        "python to go rewrite",
+        "consolidate python venvs",
+        "merge redundant daemons",
+        "runtime consolidation"
+      ],
+      "positive_cases": [
+        "Evaluate if a Python daemon should be rewritten in Go",
+        "Merge two overlapping Python venvs safely using uv",
+        "Reconcile duplicated launchd/systemd units after consolidation"
+      ],
+      "negative_cases": [
+        "Fix macOS Gatekeeper quarantine on an existing binary",
+        "Audit GitHub Dependabot vulnerabilities",
+        "Configure Tailscale multi-node load balancing"
+      ]
+    },
+    {
+      "slug": "via54-os-binary-ops",
+      "owner": "veawho",
+      "version": "2.0.0",
+      "path": "skills/via54-os-binary-ops/SKILL.md",
+      "triggers_zh": [
+        "Windows零弹窗",
+        "计划任务黑框治理",
+        "macOS公证拦截",
+        "launchd自启排障"
+      ],
+      "triggers_en": [
+        "windows zero popup",
+        "scheduled task console flash",
+        "macos gatekeeper fix",
+        "launchd deploy"
+      ],
+      "positive_cases": [
+        "Convert a flashing Windows Scheduled Task to a zero-popup GUI wrapper",
+        "Fix macOS com.apple.quarantine rejecting a native Go binary",
+        "Debug systemd or launchd auto-restart throttling"
+      ],
+      "negative_cases": [
+        "Prompt user for sudo password or API key",
+        "Evaluate rewriting a Python service in Go",
+        "Configure Synology DSM reverse proxy"
+      ]
+    },
+    {
+      "slug": "via54-sovereign-mesh",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-sovereign-mesh/SKILL.md",
+      "triggers_zh": [
+        "多节点Mesh架构",
+        "跨设备Agent路由",
+        "负载自动分流",
+        "MCP集群注册"
+      ],
+      "triggers_en": [
+        "multi-node mesh",
+        "cross-device agent routing",
+        "mcp fleet dispatch",
+        "load-balanced failover"
+      ],
+      "positive_cases": [
+        "Design role separation across workstation, thin client, NAS, and cloud edge",
+        "Configure intent-based routing and failover across AI CLI agents",
+        "Keep MCP server registries consistent across multiple agent harnesses"
+      ],
+      "negative_cases": [
+        "Configure Synology DSM Docker/ffmpeg7 packages",
+        "Run GitHub Dependabot security audits",
+        "Consolidate Python venvs on one machine"
+      ]
+    },
+    {
+      "slug": "via54-brand-pipeline",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-brand-pipeline/SKILL.md",
+      "triggers_zh": [
+        "品牌Logo统一",
+        "矢量图标打包",
+        "防双Logo审查",
+        "设计Token同步"
+      ],
+      "triggers_en": [
+        "brand icon pipeline",
+        "vector logo unification",
+        "double logo audit",
+        "design tokens sync"
+      ],
+      "positive_cases": [
+        "Enforce standalone mark in top nav and full lockup in footer",
+        "Generate multi-size ICO/PNG/favicon assets from one master SVG",
+        "Optimize oversized PNG assets to WebP/Gzip for fast page loads"
+      ],
+      "negative_cases": [
+        "Generate AI photography prompts for Midjourney",
+        "Run Dependabot vulnerability scans",
+        "Audit medical PPTX citations against PDFs"
+      ]
+    },
+    {
+      "slug": "via54-git-sovereignty",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-git-sovereignty/SKILL.md",
+      "triggers_zh": [
+        "Git双推隔离",
+        "GitHub安全审计",
+        "Dependabot清零",
+        "锁文件治理"
+      ],
+      "triggers_en": [
+        "gitea github dual push",
+        "github security audit",
+        "dependabot remediation",
+        "lockfile cleanup"
+      ],
+      "positive_cases": [
+        "Run a full Dependabot, PR, Secret Scanning, and CI audit via gh CLI",
+        "Remove ghost or duplicate npm/pnpm lockfiles safely",
+        "Apply anti-force-push branch protection across public GitHub repos"
+      ],
+      "negative_cases": [
+        "Design multi-node Tailscale agent routing",
+        "Configure Synology DSM reverse proxy",
+        "Consolidate local Python venvs"
+      ]
+    },
+    {
+      "slug": "via54-nas-dsm-ops",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-nas-dsm-ops/SKILL.md",
+      "triggers_zh": [
+        "群晖DSM部署",
+        "NAS反代配置",
+        "NAS单页Portal",
+        "DSM套件优化"
+      ],
+      "triggers_en": [
+        "synology dsm ops",
+        "nas reverse proxy",
+        "docker control plane",
+        "static telemetry portal"
+      ],
+      "positive_cases": [
+        "Deploy a lightweight Go/Python service in Docker on Synology DSM",
+        "Serve a live single-page status portal from a 1-minute cron JSON snapshot",
+        "Audit and trim unused DSM packages cleanly"
+      ],
+      "negative_cases": [
+        "Design cross-host AI agent routing policies",
+        "Fix Windows Scheduled Task console popups",
+        "Audit GitHub Dependabot PRs"
+      ]
+    }
+  ]
+}

@@ -236,7 +236,7 @@ export default defineConfig({
         siteTitle: 'via54Skills',
         nav: [
           { text: '首页', link: '/zh/' },
-          { text: 'Skills', link: '/zh/skills/via54merge' },
+          { text: 'Skills', link: '/zh/skills/via54-askpass' },
           { text: 'English', link: '/en/' },
         ],
         sidebar: {
@@ -257,7 +257,7 @@ export default defineConfig({
         siteTitle: 'via54Skills',
         nav: [
           { text: 'Home', link: '/en/' },
-          { text: 'Skills', link: '/en/skills/via54merge' },
+          { text: 'Skills', link: '/en/skills/via54-askpass' },
           { text: '中文', link: '/zh/' },
         ],
         sidebar: {
