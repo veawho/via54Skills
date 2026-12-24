@@ -23,24 +23,24 @@
 - **渐进披露**：每个 `SKILL.md` ≤250 行，必含 `## When to Use` 与 `## When NOT to Use` 互斥边界；重表格与事故案例拆入 `references/`。
 - **契约与 OpSec 闸门**：[`skills/registry.json`](skills/registry.json) 定义 14 个技能的正负触发用例与互斥仲裁规则；CI 强制运行 `python3 scripts/validate_skills.py` 与 `--scan-dist`，拦截内网 IP/CIDR、tailnet/mDNS 域名、个人绝对路径与常见密钥前缀。
 
-## 14 个标准技能总览
+## 14 个标准技能总览（一键访问）
 
-| Skill | 版本 | 核心能力 |
+| Skill | 一句话说明（大白话） | 一键访问 |
 |---|---|---|
-| [`via54-askpass`](skills/via54-askpass/SKILL.md) | `v1.3.0` | 跨平台唯一凭据与确认弹窗 |
-| [`via54-medit`](skills/via54-medit/SKILL.md) | `v2.0.0` | 多源循证医学文献语义路由器 |
-| [`via54-evidence-slide-audit`](skills/via54-evidence-slide-audit/SKILL.md) | `v1.0.0` | 文献引文应证与学术幻灯片质检 |
-| [`via54-sciforge`](skills/via54-sciforge/SKILL.md) | `v1.0.0` | 自主科研编排、沙箱模拟与算法进化 |
-| [`via54-socialroi`](skills/via54-socialroi/SKILL.md) | `v4.0.0` | 全渠道社媒 ROI 精算与 GEO 声量评估 |
-| [`via54-prompt-generation`](skills/via54-prompt-generation/SKILL.md) | `v3.1.0` | 17 平台 AI 绘图与视频提示词引擎 |
-| [`via54-feishu`](skills/via54-feishu/SKILL.md) | `v2.0.0` | 飞书/Lark 机器人集成、群归档与排障 |
-| [`via54-hermes-pitfalls`](skills/via54-hermes-pitfalls/SKILL.md) | `v2.0.0` | Hermes Agent 静默故障与排障手册 |
-| [`via54-runtime-consolidation`](skills/via54-runtime-consolidation/SKILL.md) | `v2.0.0` | Python 运行时收敛与 Go 重写决策 |
-| [`via54-os-binary-ops`](skills/via54-os-binary-ops/SKILL.md) | `v2.0.0` | 跨平台原生二进制部署与零弹窗守护运维 |
-| [`via54-sovereign-mesh`](skills/via54-sovereign-mesh/SKILL.md) | `v1.0.0` | 多节点主权 AI Mesh 与负载均衡路由 |
-| [`via54-brand-pipeline`](skills/via54-brand-pipeline/SKILL.md) | `v1.0.0` | 单一矢量源品牌资产与多端 UI 规范 |
-| [`via54-git-sovereignty`](skills/via54-git-sovereignty/SKILL.md) | `v1.0.0` | 双端 Git 隐私隔离、安全审计与锁文件治理 |
-| [`via54-nas-dsm-ops`](skills/via54-nas-dsm-ops/SKILL.md) | `v1.0.0` | 群晖 DSM 服务托管、反代与单页 Portal 运维 |
+| `via54-askpass` | 任何 AI 或终端要输密码、API Key、验证码时，只弹这一个安全窗口，绝不把秘密发到聊天框里。 | [查看 Skill](skills/via54-askpass/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-askpass) |
+| `via54-medit` | 提一个临床医学问题，自动同时查 PubMed、OpenAlex 等医学文献库，去重整理并给出证据可信度评级。 | [查看 Skill](skills/via54-medit/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-medit) |
+| `via54-evidence-slide-audit` | 把 PPT 里的数据和引文逐条跟原版 PDF 论文核对、标出原文高亮，并给幻灯片排版打分防重叠。 | [查看 Skill](skills/via54-evidence-slide-audit/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-evidence-slide-audit) |
+| `via54-sciforge` | 一条龙跑科研：自动查文献、在安全沙箱里跑模拟实验和统计检验、进化优化算法并生成科研报告。 | [查看 Skill](skills/via54-sciforge/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-sciforge) |
+| `via54-socialroi` | 投小红书/抖音/B站/海外社媒之前先算账，预测搜索增长、电商进店销量、AI 推荐占比和投产比。 | [查看 Skill](skills/via54-socialroi/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-socialroi) |
+| `via54-prompt-generation` | 把中文想法或参考图拆解成适配 17 个主流 AI 绘图/视频平台的专业英文提示词和分镜。 | [查看 Skill](skills/via54-prompt-generation/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-prompt-generation) |
+| `via54-feishu` | 把各类 AI 助手接入飞书机器人（长连接/防重复消息），以及把飞书群聊记录和附件自动归档到本地。 | [查看 Skill](skills/via54-feishu/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-feishu) |
+| `via54-hermes-pitfalls` | Hermes Agent 出现“看着在跑其实没反应”、数据库锁死或频道断联时的实操排障急救手册。 | [查看 Skill](skills/via54-hermes-pitfalls/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-hermes-pitfalls) |
+| `via54-runtime-consolidation` | 电脑里 Python 环境和后台服务装重了、占内存时，帮你判断该合并虚拟环境还是直接用 Go 重写成单个程序。 | [查看 Skill](skills/via54-runtime-consolidation/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-runtime-consolidation) |
+| `via54-os-binary-ops` | 解决三大系统装工具的烦心事：Windows 计划任务老弹黑框（改零弹窗）、macOS 拦未公证程序、Linux 服务自启配置。 | [查看 Skill](skills/via54-os-binary-ops/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-os-binary-ops) |
+| `via54-sovereign-mesh` | 把手头的电脑、笔记本、NAS 和云服务器连成一张私密网络，让不同 AI 任务按负载自动分派给最合适的机器。 | [查看 Skill](skills/via54-sovereign-mesh/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-sovereign-mesh) |
+| `via54-brand-pipeline` | 用一份矢量源文件一键生成所有网站和桌面软件的图标/Logo，统一深浅色显示并彻底杜绝“顶栏双 Logo”。 | [查看 Skill](skills/via54-brand-pipeline/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-brand-pipeline) |
+| `via54-git-sovereignty` | 一套代码同时同步本地 Gitea 和 GitHub（私有仓严防误推公网），并用 `gh` 批量查漏洞、清锁文件、加防误删保护。 | [查看 Skill](skills/via54-git-sovereignty/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-git-sovereignty) |
+| `via54-nas-dsm-ops` | 把常用工具和单页控制台稳稳托管到群晖 NAS 上 24 小时运行，配好反代、Docker、ffmpeg7 和定时状态看板。 | [查看 Skill](skills/via54-nas-dsm-ops/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-nas-dsm-ops) |
 
 > 原 `via54goport` 与 `via54merge` 已合并为 `via54-runtime-consolidation`；文档站保留兼容跳转页。
 
