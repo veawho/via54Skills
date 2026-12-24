@@ -1,3 +1,15 @@
+<!-- via54Lab-brand-header:start -->
+<div align="center">
+  <img src="./assets/via54-icon-128.png?v=62" alt="via54Skills" width="64" height="64" />
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-mark-dark.svg?v=71" />
+    <img src="./assets/via54lab-mark.svg?v=71" alt="54" height="36" />
+  </picture>
+  <p><strong>via54Skills</strong></p>
+</div>
+<!-- via54Lab-brand-header:end -->
+
 # via54Skills
 
 
@@ -77,3 +89,15 @@ See [REFERENCES.md](REFERENCES.md) - all via54 repos + upstream projects.
 - 6-class EBM question classification: Treatment / Diagnosis / Prognosis / Etiology / Prevention / Economic
 - AGPL-3.0 + MIT dual-license
 - See: [via54medit/SKILL.md](via54medit/SKILL.md)
+
+<!-- via54Lab-brand-footer:start -->
+<br/>
+---
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg?v=71" />
+    <img src="./assets/via54lab-lockup-horizontal.svg?v=71" alt="via54Lab · Scalable Automation Lab" height="30" />
+  </picture>
+  <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
+</div>
+<!-- via54Lab-brand-footer:end -->
