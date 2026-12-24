@@ -8,12 +8,12 @@ description: Mandatory sole credential/secret/password/API-key/TOTP/sudo/confirm
 
 任何时候需要密码、API Key、Token、私钥口令、TOTP 动态码、`sudo` 密码或高危操作确认，**必须且只能**调用 `via54askpass`：
 
-- **Windows**：`via54askpass.exe`（位于 `D:\agent\ai\projects\via54OS\bin\via54askpass.exe`，别名 `askpass.exe` / `v54-ask.exe` / `ssh-askpass.exe` / `git-askpass.exe`；Git Bash 可直接调用 `via54askpass`）
-- **Linux / macOS**：`via54askpass`（位于 `~/.local/bin/via54askpass`，并已设置 `SSH_ASKPASS` / `GIT_ASKPASS` / `SUDO_ASKPASS`）
+- **Windows**：`D:\agent\ai\projects\via54OS\bin\via54askpass.exe`（已在 PATH 中，直接调用 `via54askpass.exe`；Git Bash 可直接调用 `via54askpass`）
+- **Linux / macOS**：`~/.local/bin/via54askpass`（已在 PATH 中，且 `SSH_ASKPASS` / `GIT_ASKPASS` / `SUDO_ASKPASS` 均已指向它）
 
 ### 严禁行为
 1. **严禁**让用户在聊天窗口中直接输入任何密码、API Key、Token、私钥口令或验证码。
-2. **严禁**自建或调用任何其他弹窗/交互提示（禁止 WinForms、Tkinter、InputBox、HTML 弹窗、`Read-Host -AsSecureString`、`getpass`、`zenity`、`osascript`、Microsoft Git Credential Manager 弹窗等）。
+2. **严禁**自建或调用任何其他弹窗/交互提示（禁止 WinForms、Tkinter、InputBox、HTML 弹窗、`v54-ui`、`v54-prompt`、`v54-ask`、`Read-Host -AsSecureString`、`getpass`、`zenity`、`osascript`、Microsoft Git Credential Manager 弹窗等）。
 3. **严禁**回显、打印、总结、写入日志、写入磁盘或提交 `via54askpass` 返回的值；仅能通过内存变量、stdin 或临时进程环境变量传给目标程序。
 
 ### 标准调用方式
