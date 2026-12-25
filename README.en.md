@@ -34,7 +34,7 @@ Cross-compatible Agent Skills Single Source of Truth (SSOT) for Hermes Agent, Cl
 - **Progressive Disclosure**: Each `SKILL.md` MUST stay ≤250 lines and include explicit `## When to Use` and `## When NOT to Use` boundaries.
 - **Contract & OpSec Gate**: [`skills/registry.json`](skills/registry.json) enforces >=3 positive/negative trigger fixtures and mutex arbitration rules; CI runs `python3 scripts/validate_skills.py` and `--scan-dist` to block private IPs/CIDRs, internal hostnames, personal absolute paths, and secret prefixes.
 
-## Catalog — All 15 Canonical Skills (One-Click Access)
+## Catalog — All 17 Canonical Skills (One-Click Access)
 
 | Skill | What It Does (Plain English) | Quick Links |
 |---|---|---|
@@ -53,6 +53,8 @@ Cross-compatible Agent Skills Single Source of Truth (SSOT) for Hermes Agent, Cl
 | `via54-git-sovereignty` | Syncs repos across local Gitea and GitHub without leaking private repos, audits Dependabot/PRs via `gh`, cleans lockfiles, and protects branches. | [Skill](skills/via54-git-sovereignty/SKILL.md) · [Docs](https://veawho.github.io/via54Skills/en/skills/via54-git-sovereignty) |
 | `via54-nas-dsm-ops` | Runs always-on tools and single-page dashboards cleanly on a Synology NAS with reverse proxy, Docker, ffmpeg7, and cron snapshots. | [Skill](skills/via54-nas-dsm-ops/SKILL.md) · [Docs](https://veawho.github.io/via54Skills/en/skills/via54-nas-dsm-ops) |
 | `via54-webauth` | Lets AI agents log into websites through self-hosted Vaultwarden using domain-bound blind fill, isolated browsers, and AES-256-GCM encrypted sessions. | [Skill](skills/via54-webauth/SKILL.md) · [Docs](https://veawho.github.io/via54Skills/en/skills/via54-webauth) |
+| `via54-download` | Runs multi-connection resumable downloads for large files, Metalink mirrors, BitTorrent/magnet/eD2K links, and authenticated browser handoffs via MCP or CLI. | [Skill](skills/via54-download/SKILL.md) · [Docs](https://veawho.github.io/via54Skills/en/skills/via54-download) |
+| `via54-scholabot` | Fast single-binary Go CLI for multi-source academic search, SEC EDGAR filings, OpenFDA FAERS pharmacovigilance reports, and DOI open-access lookups. | [Skill](skills/via54-scholabot/SKILL.md) · [Docs](https://veawho.github.io/via54Skills/en/skills/via54-scholabot) |
 
 > Legacy `via54goport` and `via54merge` have been consolidated into `via54-runtime-consolidation` with compatibility redirect pages in the docs site.
 

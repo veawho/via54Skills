@@ -23,9 +23,17 @@
       "pair": [
         "via54-medit",
         "via54-sciforge",
-        "via54-evidence-slide-audit"
+        "via54-evidence-slide-audit",
+        "via54-scholabot"
       ],
-      "rule": "Single clinical EBM/PICO/GRADE lookup -> via54-medit; slide/PDF bbox verification & PPTEval -> via54-evidence-slide-audit; end-to-end simulation/evolution/orchestration -> via54-sciforge."
+      "rule": "Single clinical EBM/PICO/GRADE lookup -> via54-medit; slide/PDF bbox verification & PPTEval -> via54-evidence-slide-audit; end-to-end AST simulation/MAP-Elites evolution -> via54-sciforge; headless Go CLI multi-source academic, SEC EDGAR/OpenFDA FAERS regulatory reports & DOI lookup -> via54-scholabot."
+    },
+    {
+      "pair": [
+        "via54-download",
+        "via54-webauth"
+      ],
+      "rule": "Website login vaulting, blind DOM fill, and isolated browser sessions -> via54-webauth; multi-connection HTTP Range, Metalink/BT/eD2K downloads, and authenticated browser download handoff -> via54-download."
     },
     {
       "pair": [
@@ -469,6 +477,62 @@
         "Prompt for a local sudo password via via54askpass",
         "Run a clinical PubMed PICO literature review",
         "Audit GitHub Dependabot alerts with gh CLI"
+      ]
+    },
+    {
+      "slug": "via54-download",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-download/SKILL.md",
+      "triggers_zh": [
+        "多连接下载",
+        "断点续传下载",
+        "磁力种子下载",
+        "下载接管加速"
+      ],
+      "triggers_en": [
+        "multi-connection download",
+        "via54dl download",
+        "resumable download",
+        "browser download handoff"
+      ],
+      "positive_cases": [
+        "Download a large ISO with multi-connection Range splitting and resume support",
+        "Hand off an authenticated browser download with Cookie and Referer headers",
+        "Fetch a magnet link or Metalink archive via via54dl MCP tools"
+      ],
+      "negative_cases": [
+        "Run a quick curl health check against a local status endpoint",
+        "Log into an admin web portal using Vaultwarden blind fill",
+        "Run clinical PICO extraction across PubMed studies"
+      ]
+    },
+    {
+      "slug": "via54-scholabot",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-scholabot/SKILL.md",
+      "triggers_zh": [
+        "深度研报检索",
+        "SEC财报检索",
+        "OpenFDA药物警戒",
+        "DOI文献定位"
+      ],
+      "triggers_en": [
+        "scholabot research",
+        "sec edgar report",
+        "openfda faers lookup",
+        "doi literature lookup"
+      ],
+      "positive_cases": [
+        "Run a deep research report on a public company via SEC EDGAR using schola CLI",
+        "Query OpenFDA FAERS pharmacovigilance signals with via54ScholaBot",
+        "Resolve a DOI to open-access full text via schola lit"
+      ],
+      "negative_cases": [
+        "Perform clinical PICO extraction and GRADE evidence appraisal",
+        "Verify PPTX slide citation bounding boxes against source PDFs",
+        "Run MAP-Elites code evolution inside an AST sandbox"
       ]
     }
   ]

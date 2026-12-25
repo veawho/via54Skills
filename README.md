@@ -31,9 +31,9 @@
 - **统一目录**：全部技能严格位于 `skills/<slug>/SKILL.md`（辅以按需加载的 `references/` 与 `scripts/`），禁止仓库根目录散落技能。
 - **命名规范**：统一采用 `via54-<domain>-<action>` 小写 kebab-case（正则 `^[a-z0-9]+(-[a-z0-9]+)*$`，≤64 字符）。
 - **渐进披露**：每个 `SKILL.md` ≤250 行，必含 `## When to Use` 与 `## When NOT to Use` 互斥边界；重表格与事故案例拆入 `references/`。
-- **契约与 OpSec 闸门**：[`skills/registry.json`](skills/registry.json) 定义 15 个技能的正负触发用例与互斥仲裁规则；CI 强制运行 `python3 scripts/validate_skills.py` 与 `--scan-dist`，拦截内网 IP/CIDR、tailnet/mDNS 域名、个人绝对路径与常见密钥前缀。
+- **契约与 OpSec 闸门**：[`skills/registry.json`](skills/registry.json) 定义 17 个技能的正负触发用例与互斥仲裁规则；CI 强制运行 `python3 scripts/validate_skills.py` 与 `--scan-dist`，拦截内网 IP/CIDR、tailnet/mDNS 域名、个人绝对路径与常见密钥前缀。
 
-## 15 个标准技能总览（一键访问）
+## 17 个标准技能总览（一键访问）
 
 | Skill | 一句话说明（大白话） | 一键访问 |
 |---|---|---|
@@ -52,6 +52,8 @@
 | `via54-git-sovereignty` | 一套代码同时同步本地 Gitea 和 GitHub（私有仓严防误推公网），并用 `gh` 批量查漏洞、清锁文件、加防误删保护。 | [查看 Skill](skills/via54-git-sovereignty/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-git-sovereignty) |
 | `via54-nas-dsm-ops` | 把常用工具和单页控制台稳稳托管到群晖 NAS 上 24 小时运行，配好反代、Docker、ffmpeg7 和定时状态看板。 | [查看 Skill](skills/via54-nas-dsm-ops/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-nas-dsm-ops) |
 | `via54-webauth` | 让 AI 靠自托管 Vaultwarden 零明文盲填登录网站、隔离浏览器上下文并加密复用 Cookie，绝不把密码暴露给模型。 | [查看 Skill](skills/via54-webauth/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-webauth) |
+| `via54-download` | 下载大文件、镜像包、磁力/种子/eD2K 或带登录态的附件时，自动走多线程断点续传和校验，不再傻傻用单线 `curl`。 | [查看 Skill](skills/via54-download/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-download) |
+| `via54-scholabot` | 用单文件 Go 命令行一把搜学术论文、SEC 财报、OpenFDA 药物警戒报告和 DOI 开放全文，没配 API Key 也能跑出骨架。 | [查看 Skill](skills/via54-scholabot/SKILL.md) · [在线文档](https://veawho.github.io/via54Skills/zh/skills/via54-scholabot) |
 
 > 原 `via54goport` 与 `via54merge` 已合并为 `via54-runtime-consolidation`；文档站保留兼容跳转页。
 
