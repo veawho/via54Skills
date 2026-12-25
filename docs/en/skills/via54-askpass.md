@@ -1,6 +1,6 @@
 # via54-askpass — Sole Cross-Platform Credential & Confirmation Prompt
 
-- **Slug**: `via54-askpass` · **Version**: `v1.3.0` · **Source**: `skills/via54-askpass/SKILL.md`
+- **Slug**: `via54-askpass` · **Version**: `v1.4.0` · **Source**: `skills/via54-askpass/SKILL.md`
 - **Triggers**: `askpass prompt`, `credential dialog`, `totp prompt`, `vault secret`
 
 ## When to Use
@@ -38,6 +38,12 @@ via54askpass vault --vault-key <key-name> # Prompt and store encrypted into vaul
 ```
 
 > **中文注释**: `stdout` 仅输出单行原始 UTF-8 值（`--no-newline` 去换行）；提示与错误全走 `stderr`。严禁回显、记录、总结或落盘返回值。
+
+## Zero-Leak MCP Integration (v1.4.0)
+
+- Do **not** spawn a standalone `via54_askpass_mcp.py` process. Integrate directly into existing MCP servers:
+  - `via54-ops`: `ops_askpass_confirm` (boolean only) and `ops_askpass_vault_store` (discards `stdout` and encrypts directly into vault)
+  - `via54-webauth`: consumes `secret / pass / totp` strictly in-process without ever returning plaintext to the LLM
 
 ## Exit Codes
 

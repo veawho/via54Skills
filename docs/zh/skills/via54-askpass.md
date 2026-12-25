@@ -1,6 +1,6 @@
 # via54-askpass — 跨平台唯一凭据与确认弹窗
 
-- **标识符**: `via54-askpass` · **版本**: `v1.3.0` · **路径**: `skills/via54-askpass/SKILL.md`
+- **标识符**: `via54-askpass` · **版本**: `v1.4.0` · **路径**: `skills/via54-askpass/SKILL.md`
 - **触发词**: `凭据弹窗`、`输入密码`、`安全输入APIKey`、`动态验证码TOTP`
 
 ## 适用场景（When to Use）
@@ -38,6 +38,12 @@ via54askpass vault --vault-key <key-name> # Prompt and store encrypted into vaul
 ```
 
 > **中文注释**: `stdout` 仅输出单行原始 UTF-8 值（`--no-newline` 去换行）；提示与错误全走 `stderr`。严禁回显、记录、总结或落盘返回值。
+
+## 零泄漏 MCP 集成（v1.4.0）
+
+- **不单独起 `via54_askpass_mcp.py` 进程**，零泄漏能力直接并入现有 MCP：
+  - `via54-ops`：`ops_askpass_confirm`（只返回布尔值）、`ops_askpass_vault_store`（物理丢弃 `stdout` 直接加密入库）
+  - `via54-webauth`：在进程内私有调用 `secret / pass / totp`，绝不把明文返回给大模型
 
 ## Exit Codes
 

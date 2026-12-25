@@ -14,6 +14,13 @@
     },
     {
       "pair": [
+        "via54-askpass",
+        "via54-webauth"
+      ],
+      "rule": "Interactive secret/TOTP/confirm prompts -> via54-askpass; website login credential vaulting, origin-pinned blind DOM login, and isolated encrypted browser sessions -> via54-webauth."
+    },
+    {
+      "pair": [
         "via54-medit",
         "via54-sciforge",
         "via54-evidence-slide-audit"
@@ -47,7 +54,7 @@
     {
       "slug": "via54-askpass",
       "owner": "veawho",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "path": "skills/via54-askpass/SKILL.md",
       "triggers_zh": [
         "凭据弹窗",
@@ -434,6 +441,34 @@
         "Design cross-host AI agent routing policies",
         "Fix Windows Scheduled Task console popups",
         "Audit GitHub Dependabot PRs"
+      ]
+    },
+    {
+      "slug": "via54-webauth",
+      "owner": "veawho",
+      "version": "1.0.0",
+      "path": "skills/via54-webauth/SKILL.md",
+      "triggers_zh": [
+        "网站自动登录",
+        "Vaultwarden盲填",
+        "隔离浏览器会话",
+        "加密Cookie复用"
+      ],
+      "triggers_en": [
+        "blind browser login",
+        "vaultwarden webauth",
+        "encrypted storageState",
+        "origin-pinned login"
+      ],
+      "positive_cases": [
+        "Log into an admin portal via Vaultwarden without exposing the password to the LLM",
+        "Reuse an AES-256-GCM encrypted Playwright storageState session safely",
+        "Inject a live RFC 6238 TOTP code using domain-bound blind fill"
+      ],
+      "negative_cases": [
+        "Prompt for a local sudo password via via54askpass",
+        "Run a clinical PubMed PICO literature review",
+        "Audit GitHub Dependabot alerts with gh CLI"
       ]
     }
   ]
