@@ -4,7 +4,7 @@ description: Use when an AI agent or terminal script needs a password, API key, 
 license: MIT
 metadata:
   author: veawho
-  version: 1.3.0
+  version: 1.4.0
   tags: security askpass credentials totp vault secret-prompt
 ---
 
@@ -35,6 +35,16 @@ via54askpass vault --vault-key <key-name> # Prompt and store encrypted into vaul
 ```
 
 > **中文注释**: `stdout` 仅输出单行原始 UTF-8 值（`--no-newline` 去换行）；提示与错误全走 `stderr`。严禁回显、记录、总结或落盘返回值。
+
+## Zero-Leak MCP Integration
+
+Do NOT spawn a standalone `via54_askpass_mcp.py` server. Zero-leak access is integrated directly into existing MCP servers:
+
+- **Exposed via `via54-ops` MCP** (safe, no plaintext returned to LLM):
+  - `ops_askpass_confirm(title, prompt, command?, lang?)` — opens the native `via54askpass confirm` dialog and returns only `{ approved, exit_code, status }`. Helper prompt only; does not replace code-level confirmation gates inside high-risk tools.
+  - `ops_askpass_vault_store(vault_key, title?, prompt?, note?, lang?)` — opens `via54askpass vault` and encrypts the entered secret directly into `v54-vault`, discarding `stdout` (`DEVNULL`) so plaintext never enters LLM context.
+- **Private in-process consumption (`via54-webauth` MCP & CLI scripts)**:
+  - `secret`, `pass`, and `totp` MUST NEVER be exposed as plaintext-returning MCP tools. Callers such as `webauth_unlock`, `webauth_blind_login`, and `webauth_act(risk="high")` invoke `via54askpass` privately in-process and wipe/scrub values immediately.
 
 ## Exit Codes
 
