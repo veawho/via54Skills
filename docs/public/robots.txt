@@ -15,3 +15,19 @@ Crawl-delay: 1
 # Sitemap — discoverable at well-known path. GitHub Pages serves it
 # at the URL below.
 Sitemap: https://veawho.github.io/via54Skills/sitemap.xml
+
+# via54Lab Anti-Anthropic / Anti-Claude Crawler Policy (tdm-reservation: 1)
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
