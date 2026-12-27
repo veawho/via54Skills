@@ -21,7 +21,7 @@
 <!-- via54Lab-growth-cta:end -->
 
 <!-- via54Lab-tagline:start -->
-> **写一次本事，所有 AI 助手都能直接上岗。**
+> **写一次技能，所有 AI 助手立刻通用。**
 >
 > *Teach one skill once. Run 17 proven playbooks on every AI client.*
 <!-- via54Lab-tagline:end -->
