@@ -1,3 +1,25 @@
+<!-- via54-gh-hero:start -->
+# via54Skills
+
+> 17 个可直接用的 Agent Skills 单一真相源——写一次技能，Hermes、Claude Code、OpenClaw、OpenCode、Codex CLI、Gemini CLI 全部通用。
+
+**核心能力**
+
+- 统一目录与命名：技能只放在 `skills/<slug>/SKILL.md`，命名强制 `via54-<domain>-<action>` kebab-case（≤64 字符）
+- 渐进披露：单个 `SKILL.md` ≤250 行，必须写清 `## When to Use` 与 `## When NOT to Use` 互斥边界，重表格拆进 `references/`
+- CI 闸门：`skills/registry.json` 定义 17 个技能的正负触发用例与仲裁规则，`scripts/validate_skills.py` 拦截内网 IP/CIDR、个人绝对路径与常见密钥前缀
+- 一键分发：`scripts/sync_skills.py` 按目标客户端复制安装，VitePress 双语文档站可本地构建
+
+**快速开始**
+
+```bash
+python3 scripts/validate_skills.py
+python3 scripts/sync_skills.py --target claude --mode copy --dry-run
+```
+
+文档索引：[llms.txt](./llms.txt) · 完整说明见下方原有章节。
+<!-- via54-gh-hero:end -->
+
 <!-- via54Lab-brand-header:start -->
 <div align="center">
   <img src="./assets/via54-icon-128.png?v=70" alt="via54Skills" width="64" height="64" />
@@ -26,7 +48,6 @@
 > *Teach one skill once. Run 17 proven playbooks on every AI client.*
 <!-- via54Lab-tagline:end -->
 
-# via54Skills
 
 > **语言 / Language**: **中文（默认）** · [English →](README.en.md)
 

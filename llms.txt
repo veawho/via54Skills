@@ -1,0 +1,33 @@
+# via54Skills
+
+> 17 个可直接使用的 Agent Skills 单一真相源（SSOT），遵循 AAIF / agentskills.io 渐进披露标准，跨 Hermes、Claude Code、OpenClaw、OpenCode、Codex CLI、Gemini CLI 通用。
+
+## 核心文档
+- [README.md](README.md)：核心规范、17 个技能总览、安装与校验
+- [README.en.md](README.en.md)：English version
+- [UPGRADE.md](UPGRADE.md)：升级说明
+- [CHANGELOG.md](CHANGELOG.md)：版本变更
+- [REFERENCES.md](REFERENCES.md)：参考与引用
+- [SECURITY.md](SECURITY.md)：安全策略
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：行为准则
+- [index.md](index.md)：文档站首页
+- `docs/zh/`、`docs/en/`：VitePress 双语文档源
+- `docs/public/`：文档站静态资源
+
+## 关键文件路径
+- `skills/`：全部技能目录（每个技能为 `skills/<slug>/SKILL.md`）
+- `skills/registry.json`：17 个技能的触发契约与仲裁规则
+- `scripts/validate_skills.py`：规范 / 契约 / OpSec 校验（含 `--scan-dist`）
+- `scripts/sync_skills.py`：向目标客户端分发安装
+- `.vitepress/`：文档站配置
+- `package.json` / `package-lock.json`：文档站构建依赖
+- `integrations/`：外部系统集成
+- `assets/`：图标与展示资源
+- `_config.yml`：GitHub Pages 配置
+
+## 命令
+```bash
+python3 scripts/validate_skills.py
+python3 scripts/sync_skills.py --target claude --mode copy --dry-run
+npm run docs:build && python3 scripts/validate_skills.py --scan-dist
+```
