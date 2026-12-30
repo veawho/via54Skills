@@ -87,7 +87,7 @@ df -h .           # ≥ 1 GB free
 In the repo root:
 
 ```bash
-cd /Users/david/Desktop/developments/via54Skills   # or your clone
+cd <WORKSPACE_ROOT>/via54Skills   # or your clone
 npm init -y
 npm install --save-dev vitepress
 ```
@@ -262,7 +262,7 @@ export default defineConfig({
 ### Step 1.5 — Content files
 
 ```bash
-cd /Users/david/Desktop/developments/via54Skills
+cd <WORKSPACE_ROOT>/via54Skills
 
 # Copy README content into the locale index pages
 cp README.md docs/zh/index.md

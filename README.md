@@ -97,9 +97,7 @@ python3 scripts/sync_skills.py --target claude --mode copy --dry-run
 npm run docs:build && python3 scripts/validate_skills.py --scan-dist
 ```
 
-## License
-
-MIT
+> **设计 Token 单一真源**：文档站品牌色与 UI 变量以 `via54Brand/packages/brand-tokens`（`@via54/brand-tokens`）为准。
 
 <!-- via54-license-policy -->
 ## License / 许可协议
